@@ -1,0 +1,126 @@
+/* Custom Styles & Animations */
+
+:root {
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+}
+
+/* Scrollbar Styling */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glassmorphism Effect */
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Sidebar Active State */
+.nav-link.active {
+    background: rgba(59, 130, 246, 0.1);
+    color: white;
+    border-right: 3px solid var(--accent-blue);
+}
+
+.nav-link.active i {
+    color: var(--accent-blue);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-slide-in {
+    animation: slideInRight 0.4s ease-out forwards;
+}
+
+/* Subject Card Animations */
+.subject-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.subject-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Calculator Result Card */
+.result-card {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Sidebar Overrides */
+@media (max-width: 1023px) {
+    #sidebar.open {
+        transform: translateX(0);
+    }
+}
+
+/* Floating Animation for Gradients */
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.animate-pulse {
+    animation: pulse 8s infinite ease-in-out;
+}
+
+/* Timetable Card */
+.timetable-card {
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.timetable-card:hover {
+    border-left-color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* PDF/File Viewer Container */
+.file-viewer-container {
+    width: 100%;
+    height: 600px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.file-viewer-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
